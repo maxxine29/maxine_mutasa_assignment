@@ -1,22 +1,32 @@
 # 🧠 Headless WordPress Blog – Elementor + Next.js + WPGraphQL
 
-This project is a headless blog application built using **WordPress as a CMS** and **Next.js as the frontend**, with data fetched via **WPGraphQL**.
+This project is a **headless blog application** built using **WordPress as a CMS** and **Next.js as the frontend**, with data fetched via **WPGraphQL**.
 
-It consists of two parts:
-
-1. **WordPress + Elementor** → Static homepage layout
-2. **Next.js + WPGraphQL** → Dynamic frontend consuming WordPress data
+It demonstrates how to separate content management from presentation by leveraging a modern frontend stack while maintaining WordPress as the content source.
 
 ---
 
-## 🚀 Features
+## 🚀 Overview
 
-* Fully designed homepage using **Elementor**
+The project consists of two parts:
+
+1. **WordPress + Elementor**
+   A static homepage layout built using Elementor to match the provided design.
+
+2. **Next.js + WPGraphQL**
+   A dynamic frontend that consumes WordPress data via GraphQL and recreates the same layout.
+
+---
+
+## ✨ Features
+
+* Homepage built with **Elementor** (design reference)
 * Headless CMS setup using **WordPress + WPGraphQL**
 * Dynamic blog grid powered by GraphQL
 * Single post pages with full content rendering
-* Responsive design (desktop + mobile)
-* Clean component-based architecture in Next.js
+* Responsive design (desktop and mobile)
+* Component-based architecture in Next.js
+* Error handling for data fetching
 
 ---
 
@@ -32,28 +42,18 @@ It consists of two parts:
 
 * Next.js (App Router)
 * TypeScript
-* GraphQL (graphql-request)
+* GraphQL (`graphql-request`)
 
 ---
 
 ## 📸 Screenshots
 
-### Homepage (Elementor)
+All screenshots are available in the `/screenshots` folder and include:
 
-* Navigation header
-* Hero section
-* Blog post grid
-
-### Homepage (Next.js)
-
-* Same layout recreated dynamically
-
-### Single Post Page
-
-* Title
-* Featured image
-* Content
-* Date
+* Elementor homepage layout
+* Next.js homepage (dynamic)
+* Single post page
+* Mobile responsiveness
 
 ---
 
@@ -62,15 +62,15 @@ It consists of two parts:
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/your-username/your-repo.git
-cd your-repo
+git clone https://github.com/maxxine29/maxine_mutasa_assignment.git
+cd maxine_mutasa_assignment
 ```
 
 ---
 
 ## 🧩 WordPress Setup
 
-1. Install WordPress locally (e.g., LocalWP / XAMPP)
+1. Set up WordPress locally (e.g., LocalWP or XAMPP)
 
 2. Install and activate:
 
@@ -79,7 +79,7 @@ cd your-repo
 
 3. Create at least **6 blog posts**
 
-4. Ensure GraphQL endpoint is accessible:
+4. Ensure the GraphQL endpoint is accessible:
 
 ```
 http://your-wordpress-site/graphql
@@ -99,16 +99,27 @@ npm install
 
 ### Configure GraphQL endpoint
 
-Inside:
-
-```
-lib/graphql.ts
-```
-
-Update:
+Update the GraphQL client:
 
 ```ts
-export const client = new GraphQLClient("http://your-wordpress-site/graphql");
+// lib/graphql.ts
+import { GraphQLClient } from "graphql-request";
+
+export const client = new GraphQLClient("YOUR_GRAPHQL_ENDPOINT");
+```
+
+---
+
+### If using protected endpoints (Basic Auth)
+
+```ts
+const credentials = Buffer.from("username:password").toString("base64");
+
+export const client = new GraphQLClient("YOUR_GRAPHQL_ENDPOINT", {
+  headers: {
+    Authorization: `Basic ${credentials}`,
+  },
+});
 ```
 
 ---
@@ -132,7 +143,8 @@ http://localhost:3000
 ### Homepage
 
 * Fetches posts via GraphQL
-* Displays grid layout
+* Displays blog grid
+* Matches Elementor layout
 
 ### Single Post Page
 
@@ -142,12 +154,12 @@ http://localhost:3000
 
 ---
 
-## 🔗 GraphQL Queries Used
+## 🔗 GraphQL Queries
 
 ### Get Posts
 
 ```graphql
-query {
+query GetPosts {
   posts(first: 6) {
     nodes {
       id
@@ -223,33 +235,38 @@ lib/
 * Responsive design
 * TypeScript usage
 * Reusable components
-* Clean project structure
+* Clean code structure
+* Error handling for API requests
 
 ---
 
 ## 🌍 Live Demo
 
-Frontend:
+Frontend (Next.js on Vercel):
 
 ```
-https://your-vercel-url.vercel.app
-```
-
-WordPress (if deployed):
-
-```
-https://your-wordpress-url.com
+https://maxine-mutasa-assignment.vercel.app/
 ```
 
 ---
 
-## 📌 Notes
+## 🧩 Elementor Implementation
 
-* Ensure WordPress GraphQL endpoint is publicly accessible when deploying
-* If running locally, use tools like ngrok for external access
+The Elementor version of the homepage was built locally and is included via screenshots in the `/screenshots` folder.
+
+This version was used as the design reference for the Next.js implementation.
+
+---
+
+## ⚠️ Notes
+
+* The WordPress backend is exposed using LocalWP Live Link
+* The Live Link is protected with basic authentication
+* The frontend includes the required authorization headers to access the GraphQL API
+* The LocalWP environment must remain running for the API to function
 
 ---
 
 ## 👨‍💻 Author
 
-Developed as part of a technical assessment.
+Developed by Rumbidzayi as part of a technical assessment.
