@@ -6,7 +6,7 @@ import Hero from "./components/Hero";
 import PostGrid from "./components/PostGrid";
 
 const GET_POSTS = gql`
-  query {
+  query GetPosts {
     posts(first: 6) {
       nodes {
         id
@@ -25,19 +25,29 @@ const GET_POSTS = gql`
 `;
 
 export default async function Home() {
-    let data;
+    let posts = [];
+    let error = false;
 
     try {
-        data = await client.request(GET_POSTS);
-    } catch (error) {
-        return <div className="p-10">Failed to load posts</div>;
+        const data = await client.request(GET_POSTS);
+        posts = data?.posts?.nodes || [];
+    } catch (err) {
+        console.error("GRAPHQL ERROR:", err);
+        error = true;
     }
 
     return (
         <div>
             <Header />
             <Hero />
-            <PostGrid posts={data.posts.nodes} />
+
+            {error ? (
+                <div className="p-10 text-red-500">
+                    Failed to load posts
+                </div>
+            ) : (
+                <PostGrid posts={posts} />
+            )}
         </div>
     );
 }
